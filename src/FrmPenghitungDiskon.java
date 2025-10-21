@@ -119,11 +119,6 @@ public class FrmPenghitungDiskon extends javax.swing.JFrame {
 
         cmbDiskon.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         cmbDiskon.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "0%", "5%", "10%", "15%", "20%", "25%", "30%", "40%", "50%" }));
-        cmbDiskon.addItemListener(new java.awt.event.ItemListener() {
-            public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                cmbDiskonItemStateChanged(evt);
-            }
-        });
 
         sldDiskon.addChangeListener(new javax.swing.event.ChangeListener() {
             public void stateChanged(javax.swing.event.ChangeEvent evt) {
@@ -244,7 +239,7 @@ public class FrmPenghitungDiskon extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnHitungActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHitungActionPerformed
-        // TODO add your handling code here:
+        
         try {
             double hargaAsli = Double.parseDouble(txtHargaAsli.getText());
             
@@ -271,19 +266,14 @@ public class FrmPenghitungDiskon extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnHitungActionPerformed
 
-    private void cmbDiskonItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbDiskonItemStateChanged
-        // TODO add your handling code here:
-        
-    }//GEN-LAST:event_cmbDiskonItemStateChanged
-
     private void sldDiskonStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_sldDiskonStateChanged
-        // TODO add your handling code here:
+       
         int nilaiSlider = sldDiskon.getValue();
         cmbDiskon.setSelectedItem(nilaiSlider + "%");
     }//GEN-LAST:event_sldDiskonStateChanged
 
     private void txtHargaAsliKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtHargaAsliKeyTyped
-        // TODO add your handling code here:
+       
         char c = evt.getKeyChar();
         if (!Character.isDigit(c) && c != KeyEvent.VK_BACK_SPACE && c != KeyEvent.VK_DELETE) {
             evt.consume();
@@ -292,7 +282,7 @@ public class FrmPenghitungDiskon extends javax.swing.JFrame {
     }//GEN-LAST:event_txtHargaAsliKeyTyped
 
     private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearActionPerformed
-        // TODO add your handling code here:
+        
         txtHargaAsli.setText("");
         txtKupon.setText("");
         txtHargaAkhir.setText("");
