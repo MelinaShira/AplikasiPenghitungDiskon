@@ -29,32 +29,32 @@ public class FrmPenghitungDiskon extends javax.swing.JFrame {
     }
 
     public class BackgroundPanel extends JPanel {
-    private final Image image;
+        private final Image image;
 
-    public BackgroundPanel() {
-        ImageIcon icon = new ImageIcon(getClass().getResource("/images/background.JPG"));
-        image = icon.getImage();
-        setOpaque(true);
+        public BackgroundPanel() {
+            ImageIcon icon = new ImageIcon(getClass().getResource("/images/background.JPG"));
+            image = icon.getImage();
+            setOpaque(true);
+        }
+
+        @Override
+        protected void paintComponent(Graphics g) {
+            super.paintComponent(g);
+            ImageIcon icon = new ImageIcon(getClass().getResource("/images/background.JPG"));
+            Image image = icon.getImage();
+
+            // Ubah Graphics biasa ke Graphics2D
+            Graphics2D g2d = (Graphics2D) g.create();
+
+            // Atur level transparansi (0.0f = transparan penuh, 1.0f = solid)
+            float opacity = 0.5f; // Ubah nilainya sesuai keinginanmu
+
+            g2d.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, opacity));
+            g2d.drawImage(image, 0, 0, getWidth(), getHeight(), this);
+
+            g2d.dispose();
+        }
     }
-
-    @Override
-    protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
-        ImageIcon icon = new ImageIcon(getClass().getResource("/images/background.JPG"));
-        Image image = icon.getImage();
-
-        // Ubah Graphics biasa ke Graphics2D
-        Graphics2D g2d = (Graphics2D) g.create();
-
-        // Atur level transparansi (0.0f = transparan penuh, 1.0f = solid)
-        float opacity = 0.5f; // Ubah nilainya sesuai keinginanmu
-
-        g2d.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, opacity));
-        g2d.drawImage(image, 0, 0, getWidth(), getHeight(), this);
-
-        g2d.dispose();
-    }
-}
     
     /**
      * This method is called from within the constructor to initialize the form.
@@ -66,7 +66,7 @@ public class FrmPenghitungDiskon extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel1 = new BackgroundPanel();
-        jLabel1 = new javax.swing.JLabel();
+        lblJudul = new javax.swing.JLabel();
         lblHargaAsli = new javax.swing.JLabel();
         lblDiskon = new javax.swing.JLabel();
         lblKupon = new javax.swing.JLabel();
@@ -86,8 +86,8 @@ public class FrmPenghitungDiskon extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jLabel1.setText("Aplikasi Penghitung Diskon");
+        lblJudul.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblJudul.setText("Aplikasi Penghitung Diskon");
 
         lblHargaAsli.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         lblHargaAsli.setText("Harga Asli             :");
@@ -158,7 +158,7 @@ public class FrmPenghitungDiskon extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(149, 149, 149)
-                        .addComponent(jLabel1))
+                        .addComponent(lblJudul))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(82, 82, 82)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
@@ -191,7 +191,7 @@ public class FrmPenghitungDiskon extends javax.swing.JFrame {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(21, 21, 21)
-                .addComponent(jLabel1)
+                .addComponent(lblJudul)
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblHargaAsli)
@@ -332,13 +332,13 @@ public class FrmPenghitungDiskon extends javax.swing.JFrame {
     private javax.swing.JButton btnClear;
     private javax.swing.JButton btnHitung;
     private javax.swing.JComboBox<String> cmbDiskon;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblDiskon;
     private javax.swing.JLabel lblHargaAkhir;
     private javax.swing.JLabel lblHargaAsli;
     private javax.swing.JLabel lblHemat;
+    private javax.swing.JLabel lblJudul;
     private javax.swing.JLabel lblKupon;
     private javax.swing.JLabel lblRiwayat;
     private javax.swing.JSlider sldDiskon;
